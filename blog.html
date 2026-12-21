@@ -1,0 +1,13 @@
+---
+layout: blog
+title: My Blog 📝
+permalink: /blog/
+---
+{% for post in site.blogs %}
+<article>
+  <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+  <p><small>Published on {{ post.date | date: "%B %d, %Y" }}</small></p>
+  <p><em>{{ post.synopsis }}</em></p>
+</article>
+<hr>
+{% endfor %}

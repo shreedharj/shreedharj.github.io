@@ -11,7 +11,7 @@ It was the transitions.
 
 You see, the circus isn’t just about the high flying acts or the laughter they induce. The real art lies in how they manage every second in between. After one thrilling act, they’d wheel out an entirely new set of offerings, subtly shifting the audience’s focus while the performers prepped for the next event. They sold tickets for a raffle, but that wasn’t all. Then came the balloons basic at first, appealing enough for kids to tug at their parents’ sleeves. But, once those sold, they introduced a new set of balloons, this time illuminated, glowing in the dark tent, practically irresistible. And just like that, parents were lining up again. Later, they collected tips for the performers, followed by a paid photo booth setup during intermission. It was genius. At every turn, they weren’t just entertaining us, they were selling something.
 
-<img src="/assets/img/blogsImgs/circus.jpeg" alt="Circus Performers" style="width:70%; max-width:600px; margin:20px auto; display:block;">
+![Circus performers](/assets/img/blog/circus.jpg)
 
 It struck me then, how much life is like this circus. Not just the performances we put on for others, but the careful orchestration of our presence, our talents, and yes, our transitions. It’s not enough to simply be good at something. You have to know how to present it. How to capture attention in the small, subtle moments is key. When no one is really looking for something extraordinary, you give them a reason to stay anyway.
 

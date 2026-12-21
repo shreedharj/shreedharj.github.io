@@ -1,0 +1,132 @@
+// Home page: fixed profile column on the left, content on the right.
+
+.page-home {
+  .wrapper {
+    width: 960px;
+    margin: 0 auto;
+  }
+
+  .content {
+    float: right;
+    width: 650px;
+    padding: 4em 0 50px;
+  }
+}
+
+.profile {
+  position: fixed;
+  width: 232px;
+  padding-top: 4em;
+  text-align: center;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+.profile-avatar {
+  display: inline-block;
+
+  img {
+    width: 80%;
+    padding: 20px;
+    border-radius: 100%;
+  }
+}
+
+.profile-position {
+  font-size: 1.1rem;
+}
+
+.profile-email {
+  margin: 0.25rem auto;
+  font: 14px var(--font-mono);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.profile-links {
+  margin: 52px 0 24px;
+
+  a {
+    display: inline-block;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin-right: 5px;
+    border-radius: 100%;
+    color: var(--color-icon);
+    font-size: 1.15rem;
+    line-height: 2.5rem;
+    text-align: center;
+
+    &:hover {
+      background-color: var(--color-icon-hover-bg);
+      transform: scale(1.2);
+    }
+  }
+
+  .ai-google-scholar {
+    font-size: 1.2rem;
+  }
+
+  .ai-cv {
+    font-size: 1.3rem;
+  }
+}
+
+.activities-heading {
+  margin-top: 20px;
+}
+
+.activities {
+  h4 {
+    margin: 0 10px 0;
+  }
+
+  ul {
+    margin: 0 0 20px;
+  }
+}
+
+// TODO(redesign): move into a footer. The large top padding is inherited
+// from the old layout and kept only so this pass changes nothing visually.
+.visitor-map {
+  max-width: 280px;
+  margin-top: 30px;
+  padding: 4em 0 50px;
+}
+
+@media print, screen and (max-width: 960px) {
+  .page-home {
+    .wrapper {
+      width: auto;
+      margin: 0;
+    }
+
+    .content {
+      float: none;
+      width: auto;
+      margin: 0 0 20px;
+      padding: 20px 0;
+      border: solid var(--color-border);
+      border-width: 1px 0;
+    }
+  }
+
+  .profile {
+    position: static;
+    width: auto;
+    padding: 0;
+  }
+
+  .profile-avatar img {
+    width: 117px;
+  }
+
+  .visitor-map {
+    padding: 20px 0;
+  }
+}
+
+@media print, screen and (max-width: 480px) {
+  .profile-avatar img {
+    width: 95px;
+  }
+}

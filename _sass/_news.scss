@@ -1,0 +1,78 @@
+// News: one block per year; older years sit behind a toggle.
+
+.news-year {
+  margin-left: 8px;
+
+  h3 {
+    margin: 10px 0 4px;
+  }
+
+  ul {
+    margin: 4px 0 10px;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: start;
+    column-gap: 10px;
+    margin-bottom: 4px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.news-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  background: var(--color-surface-strong);
+  border-radius: 6px;
+  color: var(--color-text-muted);
+  font-size: 0.9em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.news-text {
+  line-height: 1.6;
+}
+
+.news-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 8px 0 10px;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  color: var(--color-text-subtle);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--color-accent-hover);
+  }
+}
+
+.news-toggle-icon {
+  font-size: 0.9em;
+}
+
+.news-toggle-label {
+  font-size: 0.95em;
+}
+
+.news-past {
+  height: 0;
+  overflow: hidden;
+  transition: height 220ms ease;
+}

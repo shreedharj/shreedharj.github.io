@@ -1,0 +1,23 @@
+<header class="profile">
+  {% if site.avatar %}
+  <span class="profile-avatar"><img src="{{ site.avatar | relative_url }}" alt="Portrait of {{ site.title }}"></span>
+  {% endif %}
+
+  <h1>{{ site.title }}</h1>
+
+  {% if site.position %}
+  <div class="profile-position">{{ site.position }}</div>
+  {% endif %}
+  {% if site.affiliation %}
+  <div class="text-muted">{{ site.affiliation }}</div>
+  {% endif %}
+  {% if site.email %}
+  <div class="profile-email">{{ site.email }}</div>
+  {% endif %}
+
+  <nav class="profile-links" aria-label="Profiles">
+    {% for link in site.data.links %}
+    <a href="{{ link.url | relative_url }}" aria-label="{{ link.label }}" title="{{ link.label }}"><i class="{{ link.icon }}" aria-hidden="true"></i></a>
+    {% endfor %}
+  </nav>
+</header>

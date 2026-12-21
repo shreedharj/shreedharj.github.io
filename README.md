@@ -1,55 +1,56 @@
-# Personal Webpage
+# shreedharj.github.io
 
-Access my webpage at [shreedharj.github.io](shreedharj.github.io)
+Personal site, built with Jekyll and deployed by GitHub Pages from `main`.
 
+## Run locally
 
-## Features
+```bash
+export PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH"
+bundle exec jekyll serve --livereload
+```
 
-- Simple and elegant personal homepage theme
-- Jekyll theme, automatically deployed by GitHub Pages
-- Basic search engine optimization
-- Mobile friendly
-- Supporting Markdown 
-- Supporting dark mode
+Open <http://localhost:4000>. Restart the server after editing `_config.yml`.
 
-## Project Architecture
+## Editing content
+
+| To change            | Edit                          |
+| -------------------- | ----------------------------- |
+| Name, title, email   | `_config.yml`                 |
+| About and interests  | `index.md`                    |
+| Publications         | `_data/publications.yml`      |
+| News                 | `_data/news.yml`              |
+| Activities           | `_data/activities.yml`        |
+| Profile icon links   | `_data/links.yml`             |
+| Blog posts           | `_blogs/*.md`                 |
+
+## Structure
 
 ```
-.
-├── _blogs                                   # Directory for individual blog posts
-|   └── lifesACircus.md                     # Markdown file for the "Life's a Circus" post
-├── _data
-|   └── publications.yml                    # YAML file for publications
-├── _includes
-|   ├── extracurriculars.md                 # Markdown file for extracurricular activities
-|   └── publications.md                     # Markdown file for publications
-├── _layouts
-|   ├── blogs.html                          # HTML template for blog listing
-|   ├── homepage.html                       # HTML template for the homepage
-|   └── post.html                           # HTML template for individual posts
-├── _sass
-|   ├── minimal-light.scss                  # SCSS file for light mode styles
-|   └── minimal-light-no-dark-mode.scss     # SCSS file with dark mode disabled
-├── _site                                   # Directory for generated site files
-├── assets                                  # Directory for assets (images, CSS, JS, etc.)
-├── blogs.md                                # Markdown file for the blog index page
-├── CNAME                                   # Custom domain file used by GitHub Pages
-├── Gemfile                                 # RubyGems configuration file
-├── Gemfile.lock                            # RubyGems lock file
-├── LICENSE                                 # License file
-├── README.md                               # Readme file (English)
-├── _config.yml                             # Jekyll configuration file
-└── index.md                                # Markdown file for the homepage content
+_config.yml          site settings
+index.md             home page text
+blog.html            blog index
+_blogs/              blog posts (layout: post)
+_data/               content as YAML
+_layouts/
+  base.html          <html> shell shared by every page
+  homepage.html      profile column + content sections
+  blog.html          blog index
+  post.html          single post
+_includes/           head, profile, publications, news, activities, ...
+_sass/
+  _tokens.scss       colours and fonts as CSS variables (light + dark)
+  _base.scss         element defaults
+  _home.scss, _publications.scss, _news.scss, _blog.scss, _theme-toggle.scss
+assets/
+  css/main.scss      imports the partials above
+  js/                theme.js, publications.js, news.js, post.js
+  img/               profile, favicon, publications/, blog/
 ```
+
+Colours are never written directly in component styles; add or change them in
+`_sass/_tokens.scss`.
 
 ## Acknowledgements
 
-This project uses the source code from the following repositories:
-
-* [yaoyao-liu/minimal-light](https://github.com/yaoyao-liu/minimal-light)
-
-* [pages-themes/minimal](https://github.com/pages-themes/minimal)
-
-* [orderedlist/minimal](https://github.com/orderedlist/minimal)
-
-* [al-folio](https://github.com/alshedivat/al-folio)
+Originally based on [yaoyao-liu/minimal-light](https://github.com/yaoyao-liu/minimal-light),
+with publication styling adapted from [al-folio](https://github.com/alshedivat/al-folio).

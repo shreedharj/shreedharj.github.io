@@ -1,0 +1,17 @@
+# Icon links shown under the profile. `icon` is a Font Awesome or Academicons class.
+
+- label: Google Scholar
+  url: https://scholar.google.com/citations?user=fI5Ua-IAAAAJ&hl=en&oi=ao
+  icon: ai ai-google-scholar
+
+- label: GitHub
+  url: https://github.com/shreedharj
+  icon: fab fa-github
+
+- label: LinkedIn
+  url: https://www.linkedin.com/in/shreedharj/
+  icon: fab fa-linkedin
+
+- label: Blog
+  url: /blog/
+  icon: fas fa-book

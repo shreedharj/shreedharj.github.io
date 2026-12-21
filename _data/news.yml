@@ -3,7 +3,6 @@
     - date: "January"
       content: "I submitted a paper introducing SafePro, a benchmark for evaluating the safety failures in long-horizon AI agents"
       link: "https://safeprobench.github.io/safepro/"
-      link_text: "Link"
 
 - year: 2025
   items:
@@ -14,25 +13,21 @@
     - date: "February"
       content: "I submitted a paper on reasoning model (R1 and o3mini) safety."
       link: "https://r1-safety.github.io/"
-      link_text: "Link"
     - date: "January"
       content: "I was awarded an honorable mention for the CRA Outstanding Undergraduate Researcher Award."
       link: "https://cra.org/about/awards/outstanding-undergraduate-researcher-award/"
-      link_text: "Link"
 
 - year: 2024
   items:
     - date: "August"
       content: "I finished my research internship at ERAU and presented our research on swarm communication and formation control."
       link: "https://youtu.be/SqhE1SGtxtw?si=0thE9U4iBOH8Q5pY"
-      link_text: "Link"
     - date: "May"
       content: "Our paper got the UCSC Deans' Undergraduate Research Award."
       link: "https://engineering.ucsc.edu/news/the-2024-deans-awards-highlight-outstanding-baskin-engineering-undergraduate-research/"
-      link_text: "Link"
     - date: "April"
       content: "I'm starting a research internship at Embry–Riddle Aeronautical University this summer."
-      
+
 - year: 2023
   items:
     - date: "October"
