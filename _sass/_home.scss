@@ -1,132 +1,144 @@
-// Home page: fixed profile column on the left, content on the right.
-
-.page-home {
-  .wrapper {
-    width: 960px;
-    margin: 0 auto;
-  }
-
-  .content {
-    float: right;
-    width: 650px;
-    padding: 4em 0 50px;
-  }
-}
+// Home page: one column. Name, role and links sit beside the photo at the
+// top; everything else follows underneath.
 
 .profile {
-  position: fixed;
-  width: 232px;
-  padding-top: 4em;
-  text-align: center;
-  -webkit-font-smoothing: subpixel-antialiased;
-}
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+  margin-bottom: 40px;
 
-.profile-avatar {
-  display: inline-block;
-
-  img {
-    width: 80%;
-    padding: 20px;
-    border-radius: 100%;
+  h1 {
+    margin-bottom: 6px;
+    font-size: 2.6rem;
   }
 }
 
-.profile-position {
+.profile-sep {
+  margin: 0 2px;
+  color: var(--color-text-muted);
+}
+
+.profile-role {
   font-size: 1.1rem;
 }
 
 .profile-email {
-  margin: 0.25rem auto;
-  font: 14px var(--font-mono);
-  line-height: 1.5;
-  white-space: nowrap;
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font: 0.85rem var(--font-mono);
 }
 
 .profile-links {
-  margin: 52px 0 24px;
-
-  a {
-    display: inline-block;
-    width: 2.4rem;
-    height: 2.4rem;
-    margin-right: 5px;
-    border-radius: 100%;
-    color: var(--color-icon);
-    font-size: 1.15rem;
-    line-height: 2.5rem;
-    text-align: center;
-
-    &:hover {
-      background-color: var(--color-icon-hover-bg);
-      transform: scale(1.2);
-    }
-  }
-
-  .ai-google-scholar {
-    font-size: 1.2rem;
-  }
-
-  .ai-cv {
-    font-size: 1.3rem;
-  }
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 14px;
 }
 
-.activities-heading {
-  margin-top: 20px;
+// A square sized to match the height of the text block beside it. If the
+// name or the lines under it change size, adjust this width to match.
+.profile-avatar {
+  position: relative;
+  flex: none;
+  align-self: center;
+  width: 151px;
+  aspect-ratio: 1 / 1;
+
+  img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    object-fit: cover;
+    // The portrait is taller than it is wide; keep the top of the head in.
+    object-position: 50% 15%;
+  }
 }
 
 .activities {
-  h4 {
-    margin: 0 10px 0;
+  h3 {
+    margin-bottom: 4px;
   }
 
   ul {
-    margin: 0 0 20px;
+    padding-left: 20px;
   }
 }
 
-// TODO(redesign): move into a footer. The large top padding is inherited
-// from the old layout and kept only so this pass changes nothing visually.
+.site-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+// The map is drawn on white. Multiply makes the white vanish into the
+// light page; in dark mode it is inverted first, then screen does the same.
 .visitor-map {
-  max-width: 280px;
-  margin-top: 30px;
-  padding: 4em 0 50px;
+  flex: none;
+  width: 190px;
+  line-height: 0;
+  mix-blend-mode: multiply;
 }
 
-@media print, screen and (max-width: 960px) {
-  .page-home {
-    .wrapper {
-      width: auto;
-      margin: 0;
-    }
+// The widget bakes "+" and "-" buttons into its map picture (open ocean,
+// bottom left). A white patch hides them, and blends away like the rest.
+.visitor-map .mapmyvisitors-map {
+  position: relative;
 
-    .content {
-      float: none;
-      width: auto;
-      margin: 0 0 20px;
-      padding: 20px 0;
-      border: solid var(--color-border);
-      border-width: 1px 0;
-    }
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 38%;
+    width: 13%;
+    height: 62%;
+    background: #fff;
   }
+}
 
+.visitor-map .mpmvs {
+  font-family: var(--font-mono) !important;
+}
+
+html[data-theme="dark"] .visitor-map {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+
+@media screen and (max-width: 600px) {
   .profile {
-    position: static;
-    width: auto;
-    padding: 0;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 32px;
   }
 
-  .profile-avatar img {
-    width: 117px;
+  .profile h1 {
+    font-size: 2.3rem;
   }
 
-  .visitor-map {
-    padding: 20px 0;
+  .profile-avatar {
+    align-self: flex-start;
+    width: 128px;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
-@media print, screen and (max-width: 480px) {
-  .profile-avatar img {
-    width: 95px;
+@media print {
+  .visitor-map {
+    display: none;
   }
 }

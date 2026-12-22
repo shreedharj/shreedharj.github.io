@@ -2,8 +2,6 @@
 layout: homepage
 ---
 
-## About Me
-
 Hi 👋🏼 I am an M.S. student in Robotics at the Carnegie Mellon University Robotics Institute, interested in building safe and adaptive robotic systems that can operate reliably under uncertainty.
 
 Previously, I completed my B.S. in Computer Science with a Minor in Statistics at UC Santa Cruz, where I was fortunate to work with Prof. [Leilani Gilpin](https://people.ucsc.edu/~lgilpin/) at the [AEIA Lab](https://aiea-lab.github.io/) on LLM trustworthiness and interpretability, and [Prof. Xin (Eric) Wang](https://eric-xw.github.io/) at the [ERIC Lab](http://eric-lab.soe.ucsc.edu/people) on reasoning-model and VLA safety evaluation. I also conducted research at the National Renewable Energy Laboratory, developing physics-informed and interpretable models of nonlinear dynamical systems. Outside of research, I enjoy backpacking and practicing my wilderness EMT skills.

@@ -9,5 +9,5 @@ permalink: /blog/
   <p><small>Published on {{ post.date | date: "%B %d, %Y" }}</small></p>
   <p><em>{{ post.synopsis }}</em></p>
 </article>
-<hr>
+{% unless forloop.last %}<hr>{% endunless %}
 {% endfor %}

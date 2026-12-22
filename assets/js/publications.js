@@ -9,16 +9,14 @@
   });
 
   document.querySelectorAll('[data-bibtex-copy]').forEach(function (button) {
-    var feedback = document.createElement('span');
-    feedback.textContent = 'Copied!';
     var timer;
 
     button.addEventListener('click', function () {
       var text = button.closest('.bibtex').querySelector('pre').textContent;
       navigator.clipboard.writeText(text).then(function () {
-        button.insertBefore(feedback, button.firstChild);
+        button.textContent = 'Copied';
         clearTimeout(timer);
-        timer = setTimeout(function () { feedback.remove(); }, 1000);
+        timer = setTimeout(function () { button.textContent = 'Copy'; }, 1200);
       });
     });
   });

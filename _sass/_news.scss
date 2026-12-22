@@ -1,74 +1,52 @@
 // News: one block per year; older years sit behind a toggle.
 
 .news-year {
-  margin-left: 8px;
-
   h3 {
-    margin: 10px 0 4px;
+    margin: 16px 0 6px;
+    color: var(--color-text-muted);
+    font: 0.85rem var(--font-mono);
+    letter-spacing: 0.04em;
   }
 
   ul {
-    margin: 4px 0 10px;
+    margin: 0 0 10px;
     padding: 0;
     list-style: none;
   }
 
   li {
     display: grid;
-    grid-template-columns: 80px 1fr;
-    align-items: start;
-    column-gap: 10px;
-    margin-bottom: 4px;
-
-    &:last-child {
-      margin-bottom: 0;
-    }
+    grid-template-columns: 84px 1fr;
+    column-gap: 12px;
+    align-items: baseline;
+    margin-bottom: 6px;
   }
 }
 
 .news-date {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 6px;
-  background: var(--color-surface-strong);
-  border-radius: 6px;
   color: var(--color-text-muted);
-  font-size: 0.9em;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.news-text {
-  line-height: 1.6;
+  font: 0.85rem var(--font-mono);
 }
 
 .news-toggle {
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 100%;
   margin: 8px 0 10px;
   padding: 4px 0;
   background: none;
   border: 0;
-  color: var(--color-text-subtle);
-  font: inherit;
-  text-align: left;
+  color: var(--color-link);
+  font: 0.85rem var(--font-mono);
   cursor: pointer;
-  transition: color 0.2s ease;
 
   &:hover {
-    color: var(--color-accent-hover);
+    color: var(--color-link-hover);
   }
 }
 
 .news-toggle-icon {
-  font-size: 0.9em;
-}
-
-.news-toggle-label {
-  font-size: 0.95em;
+  font-size: 0.7em;
 }
 
 .news-past {

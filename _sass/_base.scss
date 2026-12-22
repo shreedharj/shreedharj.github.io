@@ -1,11 +1,23 @@
-// Element defaults shared by every page.
+// Element defaults and the page column shared by every page.
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
-  padding: 0;
   background-color: var(--color-bg);
   color: var(--color-text);
-  font: 400 16px/1.5 var(--font-body);
+  font: 400 18px/1.6 var(--font-body);
+  word-wrap: break-word;
+}
+
+.wrapper {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 72px 24px 40px;
 }
 
 h1,
@@ -15,31 +27,22 @@ h4,
 h5,
 h6 {
   color: var(--color-heading);
-  margin: 0 0 20px;
-}
-
-h1,
-h2,
-h3 {
-  line-height: 1.1;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 12px;
 }
 
 h1 {
-  font-size: 28px;
-  font-weight: 500;
+  font-size: 2.1rem;
 }
 
 h2 {
-  font-size: 157%;
-  font-weight: 500;
-  margin: 2px 0 15px;
+  font-size: 1.45rem;
+  margin-top: 48px;
 }
 
-h3,
-h4,
-h5,
-h6 {
-  font-weight: 600;
+h3 {
+  font-size: 1.1rem;
 }
 
 p,
@@ -48,7 +51,7 @@ ol,
 table,
 pre,
 dl {
-  margin: 0 0 20px;
+  margin: 0 0 18px;
 }
 
 a {
@@ -57,16 +60,19 @@ a {
 
   &:hover {
     color: var(--color-link-hover);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 3px;
   }
 }
 
 strong {
   color: var(--color-strong);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 small {
-  font-size: 11px;
+  font-size: 0.85em;
 }
 
 img {
@@ -81,8 +87,8 @@ hr {
 }
 
 blockquote {
-  border-left: 1px solid var(--color-border);
-  margin: 0;
+  border-left: 2px solid var(--color-accent);
+  margin: 0 0 18px;
   padding: 0 0 0 20px;
   font-style: italic;
 }
@@ -90,15 +96,16 @@ blockquote {
 code,
 pre {
   font-family: var(--font-code);
-  color: var(--color-code);
+  font-size: 0.8em;
 }
 
 pre {
-  padding: 8px 15px;
+  padding: 10px 14px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 5px;
+  border-radius: 6px;
   overflow-x: auto;
+  word-wrap: normal;
 }
 
 table {
@@ -118,29 +125,31 @@ dt {
   color: var(--color-heading);
 }
 
-dt {
-  font-weight: 500;
-}
-
 .text-muted {
   color: var(--color-text-muted);
 }
 
-@media print, screen and (max-width: 960px) {
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+@media screen and (max-width: 600px) {
   body {
-    padding: 15px;
-    word-wrap: break-word;
+    font-size: 17px;
   }
 
-  pre,
-  code {
-    word-wrap: normal;
+  .wrapper {
+    padding: 64px 20px 32px;
   }
 }
 
 @media print {
   body {
-    padding: 0.4in;
     font-size: 12pt;
+  }
+
+  .wrapper {
+    padding: 0;
   }
 }

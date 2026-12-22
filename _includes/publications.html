@@ -1,18 +1,16 @@
-<h2 id="publications" class="publications-heading">Publications</h2>
+<h2 id="publications">Publications</h2>
 
 {% capture me %}<strong>{{ site.title }}</strong>{% endcapture %}
 <ol class="publications">
   {% for pub in site.data.publications %}
   <li class="pub">
-    <div class="pub-thumb">
-      {% if pub.image %}
-      <img src="{{ pub.image | relative_url }}" alt="">
-      {% endif %}
-      {% if pub.venue %}
-      <span class="pub-venue">{{ pub.venue }}</span>
-      {% endif %}
-    </div>
+    {% if pub.image %}
+    <div class="pub-thumb"><img src="{{ pub.image | relative_url }}" alt=""></div>
+    {% endif %}
     <div class="pub-body">
+      {% if pub.venue or pub.status %}
+      <div class="pub-venue">{{ pub.venue }}{% if pub.venue and pub.status %} &middot; {% endif %}{% if pub.status %}<span class="pub-status">{{ pub.status }}</span>{% endif %}</div>
+      {% endif %}
       <div class="pub-title"><a href="{{ pub.arxiv_url }}">{{ pub.title }}</a></div>
       <div class="pub-authors">{{ pub.authors | replace: site.title, me }}</div>
       <div class="pub-links">
@@ -26,16 +24,13 @@
         <a class="pub-button" href="{{ pub.code }}" target="_blank" rel="noopener">Code</a>
         {% endif %}
         {% if pub.bibtex %}
-        <button class="pub-button" type="button" data-bibtex-toggle aria-expanded="false">BibTex</button>
-        {% endif %}
-        {% if pub.status %}
-        <span class="pub-status">{{ pub.status }}</span>
+        <button class="pub-button" type="button" data-bibtex-toggle aria-expanded="false">BibTeX</button>
         {% endif %}
       </div>
       {% if pub.bibtex %}
       <div class="bibtex" hidden>
         <pre>{{ pub.bibtex | escape }}</pre>
-        <button class="bibtex-copy" type="button" data-bibtex-copy aria-label="Copy BibTeX" title="Copy BibTeX"><i class="fas fa-clipboard" aria-hidden="true"></i></button>
+        <button class="bibtex-copy" type="button" data-bibtex-copy>Copy</button>
       </div>
       {% endif %}
     </div>

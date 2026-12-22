@@ -1,6 +1,5 @@
 ---
 layout: base
-body_class: page-home
 scripts:
   - publications.js
   - news.js
@@ -12,5 +11,9 @@ scripts:
   {% include publications.html %}
   {% include news.html %}
   {% include activities.html %}
-  {% include visitor-map.html %}
 </main>
+
+<footer class="site-footer">
+  <span>Last updated {{ site.time | date: "%B %Y" }}</span>
+  {% include visitor-map.html %}
+</footer>

@@ -1,11 +1,11 @@
-<h2 id="activities" class="activities-heading">Interests and Activities</h2>
+<h2 id="activities">Interests and Activities</h2>
 
 {% for group in site.data.activities %}
 <div class="activities">
-  <h4>{{ group.title }}</h4>
+  <h3>{{ group.title }}</h3>
   <ul>
     {% for item in group.items %}
-    <li><span class="text-muted">{{ item.name }}</span>{% if item.link %} <a href="{{ item.link }}">[Link]</a>{% endif %}</li>
+    <li>{% if item.link %}<a href="{{ item.link }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</li>
     {% endfor %}
   </ul>
 </div>

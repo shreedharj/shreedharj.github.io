@@ -1,27 +1,105 @@
-// Light/dark switch, fixed to the top-right corner of every page.
+// Light/dark switch. It sits at the right edge of the page column, level
+// with the top of the photo and name (the wrapper's top padding).
 
 .theme-toggle {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  z-index: 9999;
-  width: 3rem;
-  height: 2.6rem;
+  position: absolute;
+  top: 74px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  background: var(--color-toggle-bg);
+  background: none;
   border: 1px solid var(--color-border-strong);
-  border-radius: 20px;
+  border-radius: 50%;
   color: var(--color-text-muted);
-  font-size: 1.1rem;
-  line-height: 2.6rem;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 
   &:hover {
-    border-color: var(--color-accent-hover);
-    color: var(--color-accent-hover);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    transform: scale(1.06);
+  }
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-sun,
+html[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+html[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+// While the theme is switching (class set by theme.js for under a second),
+// colours fade instead of snapping. The name follows a beat later.
+.theme-switching {
+  &,
+  *,
+  *::before,
+  *::after {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+  }
+
+  .profile h1 {
+    transition: color 0.28s ease 0.08s !important;
+  }
+
+  .theme-toggle {
+    animation: theme-toggle-turn 0.33s ease;
+  }
+}
+
+@keyframes theme-toggle-turn {
+  from {
+    transform: rotate(-90deg) scale(0.7);
+    opacity: 0.3;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switching {
+    &,
+    *,
+    *::before,
+    *::after,
+    .profile h1 {
+      transition: none !important;
+    }
+
+    .theme-toggle {
+      animation: none;
+    }
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .theme-toggle {
+    top: 64px;
+    right: 20px;
+  }
+}
+
+@media print {
+  .theme-toggle {
+    display: none;
   }
 }

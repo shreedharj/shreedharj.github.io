@@ -20,7 +20,7 @@ Open <http://localhost:4000>. Restart the server after editing `_config.yml`.
 | Publications         | `_data/publications.yml`      |
 | News                 | `_data/news.yml`              |
 | Activities           | `_data/activities.yml`        |
-| Profile icon links   | `_data/links.yml`             |
+| Profile links        | `_data/links.yml`             |
 | Blog posts           | `_blogs/*.md`                 |
 
 ## Structure

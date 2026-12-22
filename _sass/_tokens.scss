@@ -1,66 +1,49 @@
 // Design tokens. Every colour on the site comes from here, so a new theme
 // (dark mode today, others later) is just another block of values.
+//
+// The palette is ink navy on warm paper, one blue for anything clickable,
+// and brass as the single warm accent. Use brass sparingly.
 
 :root {
   --font-body: "Crimson Pro", serif;
   --font-mono: "Ubuntu Mono", monospace;
   --font-code: Monaco, "Bitstream Vera Sans Mono", "Lucida Console", Consolas, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
 
-  --color-bg: #fff;
-  --color-surface: #f8f8f8;
-  --color-surface-strong: #ece9e9;
-  --color-border: #e5e5e5;
-  --color-border-strong: #ccc;
+  --color-bg: #fbfaf6;
+  --color-surface: #f4f1e9;
+  --color-border: #e6e2d8;
+  --color-border-strong: #cfc9ba;
 
-  --color-text: #595959;
-  --color-text-muted: #595959;
-  --color-text-subtle: #666;
-  --color-strong: #222;
-  --color-code: #333;
+  --color-text: #2a3140;
+  --color-text-muted: #6a7180;
+  --color-strong: #141b29;
 
-  --color-heading: #043361;
-  --color-title: #069;
-  --color-link: #39c;
-  --color-link-hover: #069;
-  --color-accent-hover: #043361;
-  --color-icon: #043361;
-  --color-icon-hover-bg: #fff;
+  --color-heading: #0f2747;
+  --color-link: #1d5fa6;
+  --color-link-hover: #0f2747;
+  --color-accent: #96650f;
 
-  --color-venue-bg: #043361;
-  --color-venue-text: #fff;
-  --color-button: #000;
-  --color-button-border: #000;
-  --color-status: #e74d3c;
-  --color-thumb-bg: #fff;
+  --color-figure-bg: #fff;
 
-  --color-toggle-bg: rgba(255, 255, 255, 0.85);
+  color-scheme: light;
 }
 
+// Dark: a desaturated ink slate (cool, but nowhere near navy) under warm
+// off-white text. Blue stays on links only; brass is still the one accent.
 html[data-theme="dark"] {
-  --color-bg: #16181d;
-  --color-surface: #20242b;
-  --color-surface-strong: #20242b;
-  --color-border: #343a44;
-  --color-border-strong: #4a5160;
+  --color-bg: #13161b;
+  --color-surface: #1b1f26;
+  --color-border: #2a2f38;
+  --color-border-strong: #414855;
 
-  --color-text: #e7e1d7;
-  --color-text-muted: #b8b2a8;
-  --color-text-subtle: #8f8a82;
-  --color-strong: #f3ede3;
-  --color-code: #e7e1d7;
+  --color-text: #dbd7cd;
+  --color-text-muted: #929aa6;
+  --color-strong: #f3efe6;
 
-  --color-heading: #78b7e3;
-  --color-title: #78b7e3;
-  --color-link: #6faed9;
-  --color-link-hover: #93c5e8;
-  --color-accent-hover: #93c5e8;
-  --color-icon: #5fa4d4;
-  --color-icon-hover-bg: #20242b;
+  --color-heading: #f3efe6;
+  --color-link: #8fb8ea;
+  --color-link-hover: #b7d2f2;
+  --color-accent: #dcae62;
 
-  --color-venue-bg: #4fa3d1;
-  --color-button: #e7e1d7;
-  --color-button-border: #4a5160;
-  --color-thumb-bg: #20242b;
-
-  --color-toggle-bg: rgba(22, 24, 29, 0.88);
+  color-scheme: dark;
 }

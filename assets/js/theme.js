@@ -8,13 +8,21 @@
   function render() {
     var dark = root.getAttribute('data-theme') === 'dark';
     var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
-    button.textContent = dark ? '\u2600' : '\u263E';
     button.title = label;
     button.setAttribute('aria-label', label);
   }
 
+  var switching;
+
   button.addEventListener('click', function () {
     var dark = root.getAttribute('data-theme') === 'dark';
+
+    // Let colours fade for this change only (see _theme-toggle.scss).
+    root.classList.remove('theme-switching');
+    void root.offsetWidth; // restart the toggle animation
+    root.classList.add('theme-switching');
+    clearTimeout(switching);
+    switching = setTimeout(function () { root.classList.remove('theme-switching'); }, 600);
     if (dark) {
       root.removeAttribute('data-theme');
     } else {
