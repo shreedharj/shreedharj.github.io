@@ -9,8 +9,8 @@ Previously, I completed my B.S. in Computer Science with a Minor in Statistics a
 
 ## Research Interests
 
-I like robots that use their whole body: leaning a shoulder into a cart, bracing with a hip, catching themselves when something pushes back. I am interested in how a humanoid can feel out what it is dealing with, decide what it can handle, and back off before it gets into trouble.
+I like robots that use their whole body: leaning a shoulder into a cart, bracing with a hip, catching themselves when something pushes back. I am interested in how a humanoid can estimate contact forces through interaction, choose where on its body to make contact, and recognize when a task exceeds what it can do safely.
 
-I came to this from two directions: testing where AI systems fail, and recovering readable physics from data. I want robots whose behavior you can both stress-test and understand.
+I came to this from two directions: evaluating where AI systems fail, and identifying interpretable dynamics from data. I want learned controllers whose limits can be tested and whose behavior can be explained.
 
-Broadly: whole-body loco-manipulation, contact-rich control, and sim-to-real.
+Broadly: whole-body loco-manipulation, contact-rich control, reinforcement learning, and sim-to-real.
