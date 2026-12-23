@@ -1,5 +1,16 @@
 - year: 2026
   items:
+    - date: "December"
+      content: "I finished my first semester at CMU, including a capstone project on bimanual dough rolling with two 7-DoF arms."
+    - date: "September"
+      content: "I joined Prof. Ji Zhang's group at the CMU Robotics Institute, working on whole-body loco-manipulation for humanoids."
+    - date: "August"
+      content: "I started my M.S. in Robotics at Carnegie Mellon University."
+    - date: "June"
+      content: "I graduated from UC Santa Cruz with a B.S. in Computer Science and a Minor in Statistics."
+    - date: "April"
+      content: "SafePro was accepted to the ICLR 2026 AI WILD Workshop."
+      link: "https://safeprobench.github.io/safepro/"
     - date: "January"
       content: "I submitted a paper introducing SafePro, a benchmark for evaluating the safety failures in long-horizon AI agents"
       link: "https://safeprobench.github.io/safepro/"
@@ -8,6 +19,8 @@
   items:
     - date: "December"
       content: "I completed my internship at NREL (now NLR) and presented my work on PIML: system identification and data-driven control."
+    - date: "June"
+      content: "I was selected for Y Combinator's AI Startup School."
     - date: "June"
       content: "I began my internship at National Renewable Energy Laboratory in Golden, Colorado."
     - date: "February"
