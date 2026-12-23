@@ -12,24 +12,31 @@
     button.setAttribute('aria-label', label);
   }
 
-  var switching;
+  function apply(dark) {
+    if (dark) {
+      root.setAttribute('data-theme', 'dark');
+    } else {
+      root.removeAttribute('data-theme');
+    }
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+    render();
+  }
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   button.addEventListener('click', function () {
-    var dark = root.getAttribute('data-theme') === 'dark';
+    var dark = root.getAttribute('data-theme') !== 'dark';
 
-    // Let colours fade for this change only (see _theme-toggle.scss).
-    root.classList.remove('theme-switching');
-    void root.offsetWidth; // restart the toggle animation
-    root.classList.add('theme-switching');
-    clearTimeout(switching);
-    switching = setTimeout(function () { root.classList.remove('theme-switching'); }, 600);
-    if (dark) {
-      root.removeAttribute('data-theme');
-    } else {
-      root.setAttribute('data-theme', 'dark');
+    // Cross-fade the whole page where the browser can (see
+    // _theme-toggle.scss); otherwise switch at once.
+    if (!document.startViewTransition || reduceMotion.matches) {
+      apply(dark);
+      return;
     }
-    localStorage.setItem('theme', dark ? 'light' : 'dark');
-    render();
+
+    root.classList.add('theme-switching');
+    var done = function () { root.classList.remove('theme-switching'); };
+    document.startViewTransition(function () { apply(dark); }).finished.then(done, done);
   });
 
   render();

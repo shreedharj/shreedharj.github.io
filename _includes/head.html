@@ -3,6 +3,14 @@
 <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ page.synopsis | default: site.description | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}">
+<meta property="og:description" content="{{ page.synopsis | default: site.description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+{% if site.avatar %}
+<meta property="og:image" content="{{ site.avatar | absolute_url }}">
+{% endif %}
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="{{ site.favicon | relative_url }}">
 
 {% comment %} Apply the saved theme before first paint to avoid a flash. {% endcomment %}
